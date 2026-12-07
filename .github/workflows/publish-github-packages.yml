@@ -1,0 +1,47 @@
+name: Publish to GitHub Packages
+
+on:
+  release:
+    types: [published] # Срабатывает автоматически при публикации нового Release
+  workflow_dispatch:   # Позволяет запустить публикацию вручную кнопкой во вкладке Actions
+
+permissions:
+  contents: read
+  packages: write # Разрешает GitHub Actions записать пакет в раздел Packages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://github.com'
+          scope: '@youngv33'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build library
+        run: npm run build # Убедитесь, что в root package.json есть скрипт build (ng build simple-table)
+
+      - name: Prepare package.json for GitHub Packages
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "./dist/simple-table/package.json";
+            const pkg = JSON.parse(fs.readFileSync(path, "utf8"));
+            pkg.name = "@youngv33/simple-table";
+            pkg.repository = { type: "git", url: "https://github.com" };
+            pkg.publishConfig = { registry: "https://github.com" };
+            fs.writeFileSync(path, JSON.stringify(pkg, null, 2));
+          '
+
+      - name: Publish to GitHub Packages
+        run: npm publish ./dist/simple-table
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
