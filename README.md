@@ -6,6 +6,11 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4+-38bdf8)](https://tailwindcss.com/)
 [![Storybook](https://img.shields.io/badge/Storybook-9.0-%23FF4785)](https://storybook.js.org/)
 
+
+USE TRANSLATOR FOR READ DESCRIPTION
+
+ONLINE STORYBOOK: https://youngv33.github.io/simpletables/?path=/docs/simpletable-basics--docs
+
 Универсальная data-таблица для Angular 20. Один компонент, переключаемые модули, Tailwind 4 + PrimeNG стилизация, встроенные фильтры, сортировка, бесконечный скролл, чекбоксы и кастомные шаблоны.
 
 ---
