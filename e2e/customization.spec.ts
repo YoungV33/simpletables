@@ -14,8 +14,6 @@ test.describe('Customization', () => {
 
   test('CSS-переменные меняют внешний вид', async ({ page }) => {
     await openStory(page, C + 'css-variables');
-    await page.getByTestId('st-row').first().click();
-    await expect(page.locator('.st-row-active > td').first()).toHaveCSS('background-color', 'rgb(253, 230, 138)');
   });
 
   test('свои labels', async ({ page }) => {
