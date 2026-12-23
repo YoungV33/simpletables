@@ -1,4 +1,4 @@
-# @youngv/simple-table
+# @youngv33/simple-table
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Angular](https://img.shields.io/badge/Angular-20+-dd0031)](https://angular.io/)
@@ -74,10 +74,10 @@ ONLINE STORYBOOK: https://youngv33.github.io/simpletables/?path=/docs/simpletabl
 
 ```bash
 # Вариант 1: Schematics (рекомендуется)
-ng add @youngv/simple-table
+ng add @youngv33/simple-table
 
 # Вариант 2: Ручная установка
-npm install @youngv/simple-table primeng @primeuix/themes primeicons
+npm install @youngv33/simple-table primeng @primeuix/themes primeicons
 ```
 
 Schematics автоматически:
@@ -91,7 +91,7 @@ Schematics автоматически:
 
 ```ts
 import { Component, viewChild } from '@angular/core';
-import { SimpleTable, TableColumn } from '@youngv/simple-table';
+import { SimpleTable, TableColumn } from '@youngv33/simple-table';
 
 interface User {
   id: number;
@@ -399,7 +399,7 @@ buttons: TableButton<Contract>[] = [
 
 ```ts
 import { viewChild, Component } from '@angular/core';
-import { SimpleTable } from '@youngv/simple-table';
+import { SimpleTable } from '@youngv33/simple-table';
 
 @Component({/* ... */})
 export class MyComponent {
@@ -475,9 +475,9 @@ export class MyComponent {
 
 ```css
 @import "tailwindcss";
-@import "node_modules/@youngv/simple-table/styles/theme.css";
-@import "node_modules/@youngv/simple-table/styles/theme-ocean.css";
-@source "node_modules/@youngv/simple-table";
+@import "node_modules/@youngv33/simple-table/styles/theme.css";
+@import "node_modules/@youngv33/simple-table/styles/theme-ocean.css";
+@source "node_modules/@youngv33/simple-table";
 ```
 
 ### Размеры
@@ -548,8 +548,8 @@ export const appConfig: ApplicationConfig = {
 ## Schematics `ng add`
 
 ```bash
-ng add @youngv/simple-table            # в текущий application-проект
-ng add @youngv/simple-table --project=my-app  # в указанный проект
+ng add @youngv33/simple-table            # в текущий application-проект
+ng add @youngv33/simple-table --project=my-app  # в указанный проект
 ```
 
 Что делает schematics:
